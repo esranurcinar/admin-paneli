@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vitrin: sepete ekleme bildirimi */
+@keyframes shop-toast {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Vitrin: ürün açıklaması (Tiptap HTML'i) */
+.shop-prose { line-height: 1.7; }
+.shop-prose p + p { margin-top: 0.75em; }
+.shop-prose h2, .shop-prose h3 { font-family: "Bricolage Grotesque Variable", sans-serif; font-weight: 600; margin: 1.2em 0 0.4em; }
+.shop-prose ul { list-style: disc; padding-left: 1.25em; margin: 0.75em 0; }
+.shop-prose ol { list-style: decimal; padding-left: 1.25em; margin: 0.75em 0; }
+.shop-prose a { color: #1F4D3A; text-decoration: underline; }
+.shop-prose strong { font-weight: 600; }

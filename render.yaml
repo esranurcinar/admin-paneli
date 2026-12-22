@@ -1,0 +1,33 @@
+# Render Blueprint: canlı demo
+# Render panelinde "New > Blueprint" ile bu repo seçildiğinde servis otomatik oluşturulur.
+services:
+  - type: web
+    name: pera-eticaret
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    # GitHub Actions testleri geçmeden yeni sürüm yayına alınmaz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_NAME
+        value: Pera
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Europe/Istanbul
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: DEMO_MODE
+        value: "true"
+      - key: SEED_ADMIN_EMAIL
+        value: admin@pera.demo
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_WAREHOUSE_EMAIL
+        value: depo@pera.demo
+      - key: SEED_WAREHOUSE_PASSWORD
+        sync: false

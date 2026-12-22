@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php-tests:
+    name: PHP testleri (Pest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP kurulumu
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, intl, fileinfo
+          coverage: none
+
+      - name: Composer önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+
+      - name: Bağımlılıkları kur
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Ortamı hazırla
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Testleri çalıştır
+        run: php artisan test
+
+  frontend-build:
+    name: Arayüz derlemesi (Vite)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
