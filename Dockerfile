@@ -21,10 +21,11 @@ FROM dunglas/frankenphp:php8.3-bookworm
 
 RUN install-php-extensions pdo_sqlite intl zip opcache pcntl
 
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY docker/php.ini /usr/local/etc/php/conf.d/zz-app.ini
 
-WORKDIR /app
+RUN setcap -r /usr/local/bin/frankenphp
 
 # Önce yalnızca bağımlılıklar: kod değişse de bu katman önbellekten gelir
 COPY composer.json composer.lock ./
